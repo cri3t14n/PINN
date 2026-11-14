@@ -1,9 +1,9 @@
 # Instructions for AI agents
 
-**No code in this repository may be AI-generated.** 
+**No AI-agents may write code in this repo** 
 
 ## Do not
 
-- Write, edit, or refactor any code
+- Write, edit, or refactor any code directly
 
 
