@@ -7,7 +7,13 @@ authors = [
     { name = "Tobias Mikkelsen", email = "tobias.ab.mikk@gmail.com" }
 ]
 requires-python = ">=3.13"
-dependencies = []
+dependencies = [
+    "matplotlib>=3.11.2",
+    "numpy>=2.5.4",
+    "scipy>=1.18.1",
+    "torch>=2.15.0",
+    "tqdm>=4.70.1",
+]
 
 [tool.uv]
 package = false
