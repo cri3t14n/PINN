@@ -1,27 +1,30 @@
 # Physics-Informed Neural Networks (PINNs)
 
-This repository contains the code appendecies of the project for Physics-informed neural networks, for the course **02456 Deep Learning, DTU Compute, Fall 2026 — Group 101**.
+Code for the PINN project in **02456 Deep Learning, DTU Compute, Fall 2026 (Group 101)**.
 
+## Structure
 
-## Repository Structure
+| File | Contents |
+|---|---|
+| `src/ex1.ipynb` | Task 1: drafts of the analytical network derivatives |
+| `src/ex2.ipynb` | Task 2: damped harmonic oscillator (data and FFN fit, hand-derived gradients and finite-difference check, training with different regularization, autograd comparison, hard enforcement) |
+| `src/ex3.ipynb` | Task 3: PINN for the time-dependent Schrödinger equation (quantum harmonic oscillator) |
+| `src/plotting_helpers/` | Standalone scripts: derivative cost benchmark (Task 1.2), FFN fit (Tasks 2.1–2.2), gradient check (Task 2.4) |
+| `src/Figs/` | Figures used in the report |
 
-- `exs/ex2.ipynb` — PINN for the damped harmonic oscillator, including:
-    - Data generation for the damped harmonic oscillator function and a simple FFN fit
-    - Implentation of hand-derived parameter gradients and their verification of numerical finite differences.
-    - Training of the PINN network with hand-derived gradients on different regularization configurations
-    - Training of the PINN network using Autograd, with comparisons to the hand-derivied network
-    - Training of the PINN network with Hard-enforcement.
-- `exs/ex3.ipynb` — Implementation of a PINN network for the time-dependent Schrödinger equation of a quantum harmonic oscillator.
-- `exs/*.py` — Drafted Python implementations.
-- `exs/ex1.ipynb` — Drafts for analytical network derivatives.
-- `exs/Figs/` — Generated figures, used in the report.
+## Setup
 
-## Dependencies
+The project uses [uv](https://docs.astral.sh/uv/):
 
 ```bash
-pip install -r requirements.txt
+uv sync
+uv run jupyter lab
 ```
 
 ## Usage
 
-Open and execute the Jupyter notebooks in descending and chronological cell order. The notebooks contain all the network implementations, training loops, numerical experiments and visualizations. The parameters used in each task are outlined clearly in the begining of each cell sequence. Feel free to change the parameters to your liking. (Be aware that some parameters must match preceeding tasks, please do not decouple the choice of those)
+Run the notebooks in order (`ex1` → `ex2` → `ex3`), executing the cells from top to bottom.
+The parameters for each task are set at the start of its cell block and can be changed,
+but some must match earlier tasks, so change them together.
+
+Training in Task 3 (100k iterations) takes about 30 min on a GPU.
