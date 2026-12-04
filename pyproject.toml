@@ -11,13 +11,21 @@ dependencies = [
     "matplotlib>=3.11.2",
     "numpy>=2.5.4",
     "scipy>=1.18.1",
-    "torch>=2.15.0",
+    "torch>=2.14,<2.15",
     "tqdm>=4.70.1",
 ]
 
 [tool.uv]
 package = false
 link-mode = "copy"
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu126" }
+
+[[tool.uv.index]]
+name = "pytorch-cu126"
+url = "https://download.pytorch.org/whl/cu126"
+explicit = true
 
 [dependency-groups]
 dev = [
