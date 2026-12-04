@@ -52,7 +52,7 @@ with torch.no_grad():
     x_pred = model(torch.tensor(t_plot, dtype=torch.float32).reshape(-1, 1)).numpy().flatten()
 
 
-plt.figure(figsize=(8, 5))
+plt.figure(figsize=(8, 3.5))
 plt.axvspan(0.5, 1, color="gray", alpha=0.15, label="No training data")
 plt.plot(t_plot, x_exact(t_plot), color="black", linestyle="--", label="Exact solution")
 plt.scatter(t_data, x_data, color="red", zorder=3, label="Training data (Task 2.1)")
