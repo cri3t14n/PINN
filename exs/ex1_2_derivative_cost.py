@@ -61,11 +61,10 @@ for d in DIMS:
         t_second.append(np.nan)                 # too big to compute
         second = f"skipped (would need {hessian_gb:,.0f} GB)"
 
-    print(f"d = {d:6d}   forward {t_forward[-1]:9.3f} ms   "
-          f"1st {t_first[-1]:9.3f} ms   2nd {second}")
+    print(f"d = {d:6d}   forward {t_forward[-1]:9.3f} ms,   1st {t_first[-1]:9.3f} ms   2nd {second}")
 
 
-#----- Plot
+#Plot
 plt.figure(figsize=(7, 5))
 plt.loglog(DIMS, t_forward, "o-", label="forward pass  y")
 plt.loglog(DIMS, t_first, "o-", label="1st derivative  dy/dx")

@@ -23,15 +23,15 @@ def x_exact(t):
 epsilon = 1e-5
 Nd = 10
 Nc = 5
-t_data = np.linspace(0, 0.5, Nd + 2)[1:-1]   # same 10 points as Task 2.1
+t_data = np.linspace(0, 0.5, Nd + 2)[1:-1]   # same 10 points
 x_data = x_exact(t_data)
-t_colloc = np.linspace(0, 1, Nc)             # physics is enforced on the whole domain
+t_colloc = np.linspace(0, 1, Nc)  # physics is enforced on the whole domain [0, 1]
 
 lambda_phys = 1.0
 lambda_IC = 1.0
 
 
-# Randomly initialised network
+# random init
 M = 10
 w = rng.normal(size=(M, 1))    # W1
 b1 = rng.normal(size=(M, 1))
@@ -109,7 +109,6 @@ def analytical_gradient():
 
 # Finite differences, eq. (8)
 def numerical_gradient(eps):
-    # w is changed in place, so loss() sees the perturbed value
     grad = np.zeros_like(w)
     for i in range(M):
         original = w[i, 0]
@@ -129,19 +128,19 @@ def relative_error(a, b):
     return np.linalg.norm(a - b) / max(np.linalg.norm(a), np.linalg.norm(b))
 
 
-# Task 2.4: compare the two
+#------> Task 2.4: compare the two
 
 grad_analytical = analytical_gradient()
 grad_numerical = numerical_gradient(epsilon)
 
 print("dL/dw     analytical       numerical")
 for a, n in zip(grad_analytical.flatten(), grad_numerical.flatten()):
-    print(f"      {a:14.6f}  {n:14.6f}")
-print(f"\nRelative error (w):  {relative_error(grad_analytical, grad_numerical):.1e}")
+    print(f"{a}  {n}")
+print(f"\nRelative error (w): {relative_error(grad_analytical, grad_numerical)}")
 
 
 
-# Relative error for different eps (extra, not asked)
+# Relative error for different eps (extra, not asked for in report)
 
 epsilons = np.logspace(-12, -1, 23)
 errors = [relative_error(grad_analytical, numerical_gradient(eps)) for eps in epsilons]
